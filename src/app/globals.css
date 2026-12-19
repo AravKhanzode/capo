@@ -2,35 +2,48 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light: paper, ink and rosewood. Dark: stage-lit walnut. Flat colours, no glow. */
+/*
+  Light: a maple fretboard with rosewood accents.
+  Dark: a rosewood fretboard with pearl inlays and bronze strings.
+*/
 :root {
-  --bg: #f3eee4;
-  --fg: #1f1a14;
-  --accent: #9c3d22;
-  --card: #fbf8f2;
-  --field: #ffffff;
-  --line: #d6ccbb;
-  --muted: #6b6157;
-  --tabbg: #ebe4d6;
+  --bg: #ecdfc8;
+  --fg: #2a1d12;
+  --accent: #8e3a1d;
+  --card: #f6eddc;
+  --field: #fffaf0;
+  --line: #cdb994;
+  --muted: #6e5a44;
+  --tabbg: #e6d6b8;
   --ok: #2f6b3a;
-  --on-accent: #ffffff;
-  --skel-a: #e6dfd1;
-  --skel-b: #efe9dd;
+  --on-accent: #fff8ec;
+  --skel-a: #e2d3b6;
+  --skel-b: #ede2cc;
+  --wood-dark: #4a2c18;
+  --fret: #a9a196;
+  --string: #a9875a;
+  --inlay: #f7f1e4;
+  --grain: rgba(90, 55, 25, 0.10);
   color-scheme: light;
 }
 .dark {
-  --bg: #171411;
-  --fg: #ece5da;
-  --accent: #d0704d;
-  --card: #201c18;
-  --field: #2a2520;
-  --line: #3b342d;
-  --muted: #a39788;
-  --tabbg: #26211c;
-  --ok: #7fbf7a;
-  --on-accent: #171411;
-  --skel-a: #2a2520;
-  --skel-b: #342e28;
+  --bg: #1a120d;
+  --fg: #efe6d8;
+  --accent: #d88a5a;
+  --card: #241912;
+  --field: #2d2018;
+  --line: #45332496;
+  --muted: #b09d86;
+  --tabbg: #2a1d15;
+  --ok: #8cc487;
+  --on-accent: #1a120d;
+  --skel-a: #2d2018;
+  --skel-b: #38291f;
+  --wood-dark: #120c08;
+  --fret: #8f8a82;
+  --string: #c9a46a;
+  --inlay: #e9e1d0;
+  --grain: rgba(0, 0, 0, 0.12);
   color-scheme: dark;
 }
 
@@ -45,6 +58,10 @@
   --color-tabbg: var(--tabbg);
   --color-ok: var(--ok);
   --color-on-accent: var(--on-accent);
+  --color-fret: var(--fret);
+  --color-string: var(--string);
+  --color-inlay: var(--inlay);
+  --color-wood-dark: var(--wood-dark);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
@@ -54,8 +71,25 @@
   --radius-xl: 6px;
 }
 
+/* Long, stretched turbulence reads as wood grain running along the neck. */
+.wood {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grain), var(--grain)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2600' height='700'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.002 0.09' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0 0.07 0 0 0 0.55 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-blend-mode: normal;
+}
+.wood-card {
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='500'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.12' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.18 0 0 0 0 0.08 0 0 0 0.35 -0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* A tuning peg that turns a quarter turn each time its button is pressed. */
+.peg {
+  transition: transform 220ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
 body {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-body), Georgia, serif;
 }
@@ -81,4 +115,17 @@ h1, h2, h3 {
 @keyframes skeleton {
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
+}
+
+/* A struck string wobbles for a moment. */
+.string-ring {
+  animation: string-ring 420ms ease-out;
+}
+@keyframes string-ring {
+  0% { transform: translateY(0); }
+  15% { transform: translateY(1.6px); }
+  30% { transform: translateY(-1.4px); }
+  45% { transform: translateY(1px); }
+  60% { transform: translateY(-0.6px); }
+  100% { transform: translateY(0); }
 }

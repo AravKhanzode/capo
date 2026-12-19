@@ -75,7 +75,7 @@ export function AudioInput({ onAudio, accept = "audio/*", allowRecord = true }: 
             (recording ? (
               <Button onClick={stopRecording}>■ Stop ({seconds}s)</Button>
             ) : (
-              <Button onClick={startRecording}>● Record</Button>
+              <Button onClick={startRecording}>Record</Button>
             ))}
         </div>
         <input

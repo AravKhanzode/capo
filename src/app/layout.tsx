@@ -24,10 +24,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col wood">
         <Nav />
         <main className="flex-1 w-full max-w-5xl mx-auto px-5 py-8">{children}</main>
-        <footer className="text-center text-xs text-muted py-6 border-t border-line">
+        <footer className="text-center text-xs text-muted py-6 border-t-[3px] border-fret/60">
           Capo, built with Claude, Spotify Basic Pitch and Meta Demucs. <Link href="/terms" className="underline">Terms</Link> · <Link href="/privacy" className="underline">Privacy</Link>
         </footer>
       </body>

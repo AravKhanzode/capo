@@ -1,7 +1,11 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { pluckNext } from "@/lib/pluck";
+import { Peg } from "./Peg";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-line bg-card p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-xl border border-line wood-card p-5 shadow-[0_1px_0_var(--line)] ${className}`}>{children}</div>;
 }
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
@@ -13,20 +17,47 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
   );
 }
 
+/**
+ * Buttons carry a tuning peg that turns a quarter turn on each press,
+ * and every press plucks the next note of a pentatonic riff.
+ */
 export function Button({
   children,
   variant = "primary",
+  onClick,
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" }) {
-  const base = "px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed";
+  const [turn, setTurn] = useState(0);
+  const base =
+    "inline-flex items-center gap-2 pl-2.5 pr-4 py-2 rounded-md text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed";
   const styles =
     variant === "primary"
-      ? "bg-accent text-on-accent hover:brightness-110"
-      : "border border-line text-foreground hover:border-accent";
+      ? "bg-accent text-on-accent hover:brightness-110 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)]"
+      : "border border-line bg-field/60 text-foreground hover:border-accent";
   return (
-    <button {...props} className={`${base} ${styles} ${props.className ?? ""}`}>
+    <button
+      {...props}
+      onClick={(e) => {
+        setTurn((t) => t + 1);
+        pluckNext(variant === "primary" ? 1 : 0);
+        onClick?.(e);
+      }}
+      className={`${base} ${styles} ${props.className ?? ""}`}
+    >
+      <Peg turn={turn} className="w-4 h-4 opacity-80" />
       {children}
     </button>
+  );
+}
+
+/** Six strings of increasing gauge, used as a section divider. */
+export function StringDivider({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`flex flex-col gap-[5px] py-2 ${className}`}>
+      {[0.6, 0.8, 1, 1.4, 1.8, 2.2].map((h, i) => (
+        <div key={i} className="bg-string" style={{ height: `${h}px`, opacity: 0.55 + i * 0.07 }} />
+      ))}
+    </div>
   );
 }
 
