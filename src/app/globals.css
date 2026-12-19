@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Paper, ink and rosewood. Flat colours, square-ish corners, no glow. */
+@theme inline {
+  --color-background: #f3eee4;
+  --color-foreground: #1f1a14;
+  --color-accent: #9c3d22;
+  --color-card: #fbf8f2;
+  --color-field: #ffffff;
+  --color-line: #d6ccbb;
+  --color-muted: #6b6157;
+  --color-tabbg: #ebe4d6;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body), Georgia, serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+}
+
+.tab-block {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.35;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e6dfd1 0%, #efe9dd 50%, #e6dfd1 100%);
+  background-size: 200% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+  border-radius: 3px;
+}
+@keyframes skeleton {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}

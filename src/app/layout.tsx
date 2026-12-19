@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { DM_Serif_Display, Source_Sans_3, JetBrains_Mono } from "next/font/google";
+import Link from "next/link";
+import { Nav } from "@/components/Nav";
+import "./globals.css";
+
+const display = DM_Serif_Display({ variable: "--font-display", subsets: ["latin"], weight: "400" });
+const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"] });
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Capo · the guitarist's AI toolkit",
+  description: "Turn recordings into tabs, strip guitar out of songs to solo over, and get a Claude-powered gig assistant.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <Nav />
+        <main className="flex-1 w-full max-w-5xl mx-auto px-5 py-8">{children}</main>
+        <footer className="text-center text-xs text-muted py-6 border-t border-line">
+          Capo, built with Claude, Spotify Basic Pitch and Meta Demucs. <Link href="/terms" className="underline">Terms</Link> · <Link href="/privacy" className="underline">Privacy</Link>
+        </footer>
+      </body>
+    </html>
+  );
+}
