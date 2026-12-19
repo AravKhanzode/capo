@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TOOLS } from "@/lib/tools";
+import { ThemeToggle } from "./ThemeToggle";
 
 
 
@@ -25,6 +26,7 @@ export function Nav() {
             </Link>
           ))}
         </div>
+        <ThemeToggle />
       </nav>
     </header>
   );
