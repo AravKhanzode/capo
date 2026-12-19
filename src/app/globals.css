@@ -1,15 +1,50 @@
 @import "tailwindcss";
 
-/* Paper, ink and rosewood. Flat colours, square-ish corners, no glow. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light: paper, ink and rosewood. Dark: stage-lit walnut. Flat colours, no glow. */
+:root {
+  --bg: #f3eee4;
+  --fg: #1f1a14;
+  --accent: #9c3d22;
+  --card: #fbf8f2;
+  --field: #ffffff;
+  --line: #d6ccbb;
+  --muted: #6b6157;
+  --tabbg: #ebe4d6;
+  --ok: #2f6b3a;
+  --on-accent: #ffffff;
+  --skel-a: #e6dfd1;
+  --skel-b: #efe9dd;
+  color-scheme: light;
+}
+.dark {
+  --bg: #171411;
+  --fg: #ece5da;
+  --accent: #d0704d;
+  --card: #201c18;
+  --field: #2a2520;
+  --line: #3b342d;
+  --muted: #a39788;
+  --tabbg: #26211c;
+  --ok: #7fbf7a;
+  --on-accent: #171411;
+  --skel-a: #2a2520;
+  --skel-b: #342e28;
+  color-scheme: dark;
+}
+
 @theme inline {
-  --color-background: #f3eee4;
-  --color-foreground: #1f1a14;
-  --color-accent: #9c3d22;
-  --color-card: #fbf8f2;
-  --color-field: #ffffff;
-  --color-line: #d6ccbb;
-  --color-muted: #6b6157;
-  --color-tabbg: #ebe4d6;
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-tabbg: var(--tabbg);
+  --color-ok: var(--ok);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
@@ -20,8 +55,8 @@
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font-body), Georgia, serif;
 }
 
@@ -38,7 +73,7 @@ h1, h2, h3 {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #e6dfd1 0%, #efe9dd 50%, #e6dfd1 100%);
+  background: linear-gradient(90deg, var(--skel-a) 0%, var(--skel-b) 50%, var(--skel-a) 100%);
   background-size: 200% 100%;
   animation: skeleton 1.4s ease-in-out infinite;
   border-radius: 3px;

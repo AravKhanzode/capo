@@ -18,7 +18,7 @@ export default function Home() {
           Claude-powered bandmate for every gig.
         </p>
         <div className="flex gap-3 mt-8">
-          <Link href="/tabs" className="px-5 py-3 rounded-md bg-accent text-white font-medium hover:brightness-110">
+          <Link href="/tabs" className="px-5 py-3 rounded-md bg-accent text-on-accent font-medium hover:brightness-110">
             Turn audio into tab
           </Link>
           <Link href="/backing" className="px-5 py-3 rounded-md border border-foreground/30 hover:border-accent">

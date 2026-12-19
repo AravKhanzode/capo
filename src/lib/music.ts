@@ -19,6 +19,9 @@ export const TUNINGS: Tuning[] = [
   { id: "standard", label: "Standard (E A D G B E)", strings: [40, 45, 50, 55, 59, 64] },
   { id: "dropd", label: "Drop D (D A D G B E)", strings: [38, 45, 50, 55, 59, 64] },
   { id: "halfdown", label: "Half step down (Eb Ab Db Gb Bb Eb)", strings: [39, 44, 49, 54, 58, 63] },
+  { id: "fulldown", label: "Full step down (D G C F A D)", strings: [38, 43, 48, 53, 57, 62] },
+  { id: "dropc", label: "Drop C (C G C F A D)", strings: [36, 43, 48, 53, 57, 62] },
+  { id: "opend", label: "Open D (D A D F# A D)", strings: [38, 45, 50, 54, 57, 62] },
   { id: "dadgad", label: "DADGAD", strings: [38, 45, 50, 55, 57, 62] },
   { id: "openg", label: "Open G (D G D G B D)", strings: [38, 43, 50, 55, 59, 62] },
 ];

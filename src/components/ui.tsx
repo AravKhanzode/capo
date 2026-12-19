@@ -21,7 +21,7 @@ export function Button({
   const base = "px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed";
   const styles =
     variant === "primary"
-      ? "bg-accent text-white hover:brightness-110"
+      ? "bg-accent text-on-accent hover:brightness-110"
       : "border border-line text-foreground hover:border-accent";
   return (
     <button {...props} className={`${base} ${styles} ${props.className ?? ""}`}>
